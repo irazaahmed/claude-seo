@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude SEO — Skill Field Guide</title>
+<style>
+  :root{
+    --bg:#faf9f7; --surface:#ffffff; --surface-2:#f2ede1; --border:#ddd4bf;
+    --ink:#1a2433; --ink-muted:#5b6675;
+    --navy:#1e3a5f; --navy-deep:#142943; --navy-tint:#e8edf3;
+    --gold:#9c6d05; --gold-tint:#f6e9c8;
+    --green:#2d6a4f; --amber:#a85c0a; --red:#c53030;
+    --mono: "Cascadia Code","Consolas","SFMono-Regular",Menlo,monospace;
+    --serif: Georgia,"Cambria","Times New Roman",serif;
+    --sans: "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1620; --surface:#152230; --surface-2:#1b2b3b; --border:#2b3d50;
+      --ink:#eef1f4; --ink-muted:#96a4b3;
+      --navy:#8fb2da; --navy-deep:#0b131c; --navy-tint:#182635;
+      --gold:#dcaa4e; --gold-tint:#2e2410;
+      --green:#5fac89; --amber:#e08c47; --red:#e2726b;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1620; --surface:#152230; --surface-2:#1b2b3b; --border:#2b3d50;
+    --ink:#eef1f4; --ink-muted:#96a4b3;
+    --navy:#8fb2da; --navy-deep:#0b131c; --navy-tint:#182635;
+    --gold:#dcaa4e; --gold-tint:#2e2410;
+    --green:#5fac89; --amber:#e08c47; --red:#e2726b;
+  }
+  :root[data-theme="light"]{
+    --bg:#faf9f7; --surface:#ffffff; --surface-2:#f2ede1; --border:#ddd4bf;
+    --ink:#1a2433; --ink-muted:#5b6675;
+    --navy:#1e3a5f; --navy-deep:#142943; --navy-tint:#e8edf3;
+    --gold:#9c6d05; --gold-tint:#f6e9c8;
+    --green:#2d6a4f; --amber:#a85c0a; --red:#c53030;
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.5; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1000px;margin:0 auto;padding:2.75rem 1.5rem 5rem;}
+
+  /* ---------- Header ---------- */
+  .masthead{border-bottom:1px solid var(--border);padding-bottom:1.75rem;margin-bottom:2.5rem;}
+  .eyebrow{font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .6rem;}
+  h1{font-family:var(--serif);font-weight:700;font-size:2.15rem;color:var(--navy);
+    margin:0 0 .5rem;text-wrap:balance;}
+  .dek{max-width:62ch;color:var(--ink-muted);font-size:1rem;margin:0 0 1.4rem;}
+  .stats{display:flex;flex-wrap:wrap;gap:1.75rem;}
+  .stat b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--navy);}
+  .stat span{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-muted);}
+
+  /* ---------- Section shell ---------- */
+  section{margin-bottom:3rem;}
+  .sec-head{display:flex;align-items:baseline;gap:.65rem;margin-bottom:1.1rem;
+    border-bottom:2px solid var(--navy-tint);padding-bottom:.5rem;}
+  .sec-num{font-family:var(--serif);font-size:.85rem;color:var(--gold);font-weight:700;}
+  .sec-head h2{font-family:var(--serif);font-size:1.3rem;margin:0;color:var(--navy);}
+  .sec-note{color:var(--ink-muted);font-size:.88rem;margin:-.4rem 0 1.1rem;max-width:68ch;}
+
+  code, .cmd{font-family:var(--mono);}
+
+  /* ---------- Decision table ---------- */
+  .decision{width:100%;border-collapse:collapse;font-size:.92rem;}
+  .decision th{text-align:left;font:600 .72rem var(--sans);letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-muted);padding:.5rem .7rem;border-bottom:1px solid var(--border);}
+  .decision td{padding:.6rem .7rem;border-bottom:1px solid var(--border);vertical-align:top;}
+  .decision tr:hover td{background:var(--surface-2);}
+  .decision .cmd{background:var(--gold-tint);color:var(--navy);padding:.15rem .45rem;border-radius:4px;
+    font-size:.85rem;white-space:nowrap;}
+
+  /* ---------- Flow diagram ---------- */
+  .flow{display:flex;flex-direction:column;align-items:center;}
+  .flow-node{background:var(--navy);color:#fff;font-family:var(--serif);font-weight:700;
+    padding:.7rem 1.5rem;border-radius:6px;font-size:1.02rem;}
+  .flow-node small{display:block;font-family:var(--sans);font-weight:400;font-size:.72rem;
+    opacity:.8;margin-top:.15rem;}
+  .flow-line{width:2px;height:26px;background:var(--border);}
+  .flow-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);
+    margin:.3rem 0;text-align:center;}
+  .flow-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;max-width:820px;}
+  .chip{border:1px solid var(--border);background:var(--surface);color:var(--ink);
+    font-family:var(--mono);font-size:.78rem;padding:.35rem .65rem;border-radius:5px;}
+  .chip.core{border-color:var(--navy);color:var(--navy);}
+  .chip.cond{border-color:var(--gold);color:var(--gold);}
+  .flow-final{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;
+    padding:.8rem 1.4rem;font-size:.9rem;text-align:center;max-width:520px;}
+  .flow-final b{color:var(--navy);}
+
+  /* ---------- Category cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.85rem;}
+  .card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--navy);
+    border-radius:6px;padding:.9rem 1rem;}
+  .card.ext{border-left-color:var(--gold);}
+  .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.35rem;}
+  .card h3{font-family:var(--serif);font-size:1rem;margin:0;color:var(--ink);}
+  .badge{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);
+    border:1px solid var(--border);border-radius:3px;padding:.1rem .35rem;white-space:nowrap;}
+  .card .cmd-line{display:block;background:var(--surface-2);color:var(--navy);border-radius:4px;
+    padding:.3rem .55rem;font-size:.8rem;margin:.4rem 0 .55rem;overflow-x:auto;white-space:pre;}
+  .card p{margin:0 0 .4rem;font-size:.86rem;color:var(--ink);}
+  .card .use{font-size:.8rem;color:var(--ink-muted);}
+  .card .use b{color:var(--ink);font-weight:600;}
+
+  /* ---------- Reference table ---------- */
+  .ref-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+  .ref-controls button{font:600 .74rem var(--sans);letter-spacing:.02em;color:var(--ink);
+    background:var(--surface);border:1px solid var(--border);border-radius:20px;
+    padding:.35rem .85rem;cursor:pointer;}
+  .ref-controls button:hover{border-color:var(--gold);}
+  .ref-controls button.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  table.ref{width:100%;border-collapse:collapse;font-size:.87rem;}
+  table.ref th{text-align:left;font:600 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-muted);padding:.5rem .6rem;border-bottom:1px solid var(--border);}
+  table.ref td{padding:.55rem .6rem;border-bottom:1px solid var(--border);}
+  table.ref td.cmd{font-family:var(--mono);color:var(--navy);white-space:nowrap;}
+  table.ref tr:hover td{background:var(--surface-2);}
+  .cat-tag{font-size:.68rem;color:var(--ink-muted);}
+
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);
+    color:var(--ink-muted);font-size:.82rem;}
+  footer code{background:var(--surface-2);padding:.1rem .35rem;border-radius:3px;}
+
+  @media (prefers-reduced-motion: no-preference){
+    .card, .ref-controls button{transition:border-color .15s ease, background .15s ease;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Claude SEO · Reference</p>
+    <h1>The Skill Field Guide</h1>
+    <p class="dek">Every <code>/seo</code> sub-skill in this repo, what it's for, and which command
+      to run first. Organized in the order a site typically moves through them — from a first
+      audit to ongoing monitoring.</p>
+    <div class="stats">
+      <div class="stat"><b>25</b><span>Sub-skills</span></div>
+      <div class="stat"><b>18</b><span>Sub-agents</span></div>
+      <div class="stat"><b>8</b><span>Extensions</span></div>
+      <div class="stat"><b>30+</b><span>Commands</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">00</span><h2>Where do I start?</h2></div>
+    <p class="sec-note">Match your situation to a command. Everything routes through <code>/seo</code> —
+      these are the direct paths for the twelve most common jobs.</p>
+    <table class="decision">
+      <thead><tr><th>If you want to&hellip;</th><th>Run</th></tr></thead>
+      <tbody>
+        <tr><td>Get a full picture of a whole website</td><td><span class="cmd">/seo audit &lt;url&gt;</span></td></tr>
+        <tr><td>Check just one page, deeply</td><td><span class="cmd">/seo page &lt;url&gt;</span></td></tr>
+        <tr><td>Plan a brand-new site or campaign</td><td><span class="cmd">/seo plan &lt;type&gt;</span></td></tr>
+        <tr><td>Judge writing quality / E-E-A-T</td><td><span class="cmd">/seo content &lt;url&gt;</span></td></tr>
+        <tr><td>Get a brief before writing a page</td><td><span class="cmd">/seo content-brief &lt;topic&gt;</span></td></tr>
+        <tr><td>Show up in ChatGPT / AI Overviews</td><td><span class="cmd">/seo geo &lt;url&gt;</span></td></tr>
+        <tr><td>Rank for a local business / map pack</td><td><span class="cmd">/seo local &lt;url&gt;</span></td></tr>
+        <tr><td>Check whether something on the site broke</td><td><span class="cmd">/seo drift compare &lt;url&gt;</span></td></tr>
+        <tr><td>Look at links and referring domains</td><td><span class="cmd">/seo backlinks &lt;url&gt;</span></td></tr>
+        <tr><td>Fix product pages for an online store</td><td><span class="cmd">/seo ecommerce &lt;url&gt;</span></td></tr>
+        <tr><td>Pull real Google data (GSC / CrUX / GA4)</td><td><span class="cmd">/seo google pagespeed &lt;url&gt;</span></td></tr>
+        <tr><td>Hand a client a PDF report</td><td><span class="cmd">/seo google report full</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>How a full audit runs</h2></div>
+    <p class="sec-note"><code>/seo audit</code> is the only command that fans out on its own —
+      everything else you call directly. This is what happens underneath.</p>
+    <div class="flow">
+      <div class="flow-node">seo<small>orchestrator · detects business type</small></div>
+      <div class="flow-line"></div>
+      <div class="flow-label">always spawned, in parallel</div>
+      <div class="flow-row">
+        <span class="chip core">technical</span><span class="chip core">content</span>
+        <span class="chip core">schema</span><span class="chip core">sitemap</span>
+        <span class="chip core">performance</span><span class="chip core">visual</span>
+        <span class="chip core">geo</span><span class="chip core">sxo</span>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-label">spawned when signals are detected</div>
+      <div class="flow-row">
+        <span class="chip cond">local</span><span class="chip cond">maps</span>
+        <span class="chip cond">backlinks</span><span class="chip cond">cluster</span>
+        <span class="chip cond">drift</span><span class="chip cond">ecommerce</span>
+        <span class="chip cond">google</span>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-final">Results aggregate into an <b>SEO Health Score (0&ndash;100)</b>
+        and a prioritized <b>Action Plan</b> &mdash; up to 15 subagents run at once.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Full-site &amp; page audits</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-audit</h3></div>
+        <span class="cmd-line">/seo audit &lt;url&gt;</span>
+        <p>Crawls up to 500 pages, detects business type, delegates to up to 15 specialists.</p>
+        <p class="use"><b>Use when:</b> onboarding a new site, or a periodic full health check.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-page</h3></div>
+        <span class="cmd-line">/seo page &lt;url&gt;</span>
+        <p>On-page elements, content quality, technical meta, schema, images, CWV &mdash; one URL.</p>
+        <p class="use"><b>Use when:</b> a single landing or blog page needs a close look.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Technical foundation</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-technical</h3></div>
+        <span class="cmd-line">/seo technical &lt;url&gt;</span>
+        <p>9 categories: crawlability, indexability, security, URLs, mobile, CWV, schema, JS render, IndexNow.</p>
+        <p class="use"><b>Use when:</b> pages aren't getting indexed or crawl budget looks wasted.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-sitemap</h3></div>
+        <span class="cmd-line">/seo sitemap &lt;url&gt;
+/seo sitemap generate</span>
+        <p>Validates an existing XML sitemap, or builds a new one with industry templates.</p>
+        <p class="use"><b>Use when:</b> launching a site or coverage looks off in Search Console.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-schema</h3></div>
+        <span class="cmd-line">/seo schema &lt;url&gt;</span>
+        <p>Detects JSON-LD/Microdata/RDFa, validates against Google's requirements, generates fixes.</p>
+        <p class="use"><b>Use when:</b> chasing rich results or fixing Search Console schema errors.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-hreflang</h3></div>
+        <span class="cmd-line">/seo hreflang [url]
+/seo hreflang audit ./dist</span>
+        <p>Self-reference, return-tag reciprocity, ISO codes, x-default, canonical alignment.</p>
+        <p class="use"><b>Use when:</b> the site serves more than one language or region.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Content &amp; strategy</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-content</h3></div>
+        <span class="cmd-line">/seo content &lt;url&gt;</span>
+        <p>Experience, expertise, authoritativeness, trust, AI citation readiness, freshness.</p>
+        <p class="use"><b>Use when:</b> traffic is flat despite decent rankings &mdash; a quality problem.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-content-brief</h3></div>
+        <span class="cmd-line">/seo content-brief &lt;topic&gt;</span>
+        <p>Keywords, intent, section outline, internal links, competitor angles to beat.</p>
+        <p class="use"><b>Use when:</b> briefing a writer before a page gets built.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-cluster</h3></div>
+        <span class="cmd-line">/seo cluster plan &lt;seed&gt;</span>
+        <p>SERP-overlap keyword expansion, intent classes, hub-and-spoke architecture, link matrix.</p>
+        <p class="use"><b>Use when:</b> planning a content pillar, not just one article.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-programmatic</h3></div>
+        <span class="cmd-line">/seo programmatic [url|plan]</span>
+        <p>Template engines, URL patterns, automated internal linking, thin-content safeguards.</p>
+        <p class="use"><b>Use when:</b> generating hundreds of pages from a data source.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-competitor-pages</h3></div>
+        <span class="cmd-line">/seo competitor-pages [url|generate]</span>
+        <p>"X vs Y" and "alternatives to X" layouts, feature matrices, comparison schema.</p>
+        <p class="use"><b>Use when:</b> capturing bottom-funnel comparison search intent.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-plan</h3></div>
+        <span class="cmd-line">/seo plan &lt;saas|local|ecommerce|publisher|agency&gt;</span>
+        <p>Full strategy, competitive analysis, content calendar, 4-phase roadmap.</p>
+        <p class="use"><b>Use when:</b> there's no existing SEO program to react to yet.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-flow</h3></div>
+        <span class="cmd-line">/seo flow [find|leverage|optimize|win] &lt;url|topic&gt;</span>
+        <p>41 evidence-led prompts across the Find &rarr; Leverage &rarr; Optimize &rarr; Win loop.</p>
+        <p class="use"><b>Use when:</b> you want a structured campaign process, not a one-off check.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Experience, images &amp; conversion</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-sxo</h3></div>
+        <span class="cmd-line">/seo sxo &lt;url&gt; ["keyword"]</span>
+        <p>Reads the SERP backwards: page-type mismatch, user stories, multi-persona scoring.</p>
+        <p class="use"><b>Use when:</b> a well-optimized page still won't rank &mdash; usually an intent mismatch.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-images</h3></div>
+        <span class="cmd-line">/seo images &lt;url&gt;
+/seo images optimize ./hero.webp</span>
+        <p>Alt text, file size, WebP/AVIF, srcset, lazy loading, CLS-safe dimensions.</p>
+        <p class="use"><b>Use when:</b> LCP is slow or Search Console flags image issues.</p>
+      </div>
+      <div class="card ext">
+        <div class="card-top"><h3>seo-image-gen</h3><span class="badge">extension</span></div>
+        <span class="cmd-line">/seo image-gen og &lt;description&gt;</span>
+        <p>Generates OG, hero, product, and infographic images via Gemini, with an SEO checklist.</p>
+        <p class="use"><b>Use when:</b> a page is missing its social preview or hero image.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>AI search (GEO)</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-geo</h3></div>
+        <span class="cmd-line">/seo geo &lt;url&gt;</span>
+        <p>Citability score, structural readability, entity clarity, authority signals for AI Overviews,
+          ChatGPT, and Perplexity.</p>
+        <p class="use"><b>Use when:</b> traffic from AI answer engines matters as much as blue links.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Local &amp; maps</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-local</h3></div>
+        <span class="cmd-line">/seo local &lt;url&gt;</span>
+        <p>GBP signals, NAP consistency, review velocity/sentiment, local schema, map-pack readiness.</p>
+        <p class="use"><b>Use when:</b> the business has one or more physical or service-area locations.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-maps</h3></div>
+        <span class="cmd-line">/seo maps grid "coffee shop" "austin tx"</span>
+        <p>Geo-grid rank tracking, GBP profile audit, review intelligence, competitor radius mapping.</p>
+        <p class="use"><b>Use when:</b> you need to know exact map-pack rank by neighborhood.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>Off-page &amp; authority</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-backlinks</h3></div>
+        <span class="cmd-line">/seo backlinks &lt;url&gt;
+/seo backlinks gap &lt;url&gt; &lt;competitor&gt;</span>
+        <p>DA/PA, referring domains, anchor text mix, toxic links &mdash; free-first 3-tier cascade.</p>
+        <p class="use"><b>Use when:</b> assessing link equity or a competitor's link gap.</p>
+      </div>
+      <div class="card ext">
+        <div class="card-top"><h3>seo-ahrefs</h3><span class="badge">extension</span></div>
+        <span class="cmd-line">/seo ahrefs metrics &lt;url&gt;</span>
+        <p>DR/UR, top referring domains, organic keyword distribution via the official Ahrefs MCP.</p>
+        <p class="use"><b>Use when:</b> you want Ahrefs-grade metrics alongside the free-tier data.</p>
+      </div>
+      <div class="card ext">
+        <div class="card-top"><h3>seo-bing</h3><span class="badge">extension</span></div>
+        <span class="cmd-line">/seo bing links &lt;url&gt;
+/seo bing submit &lt;url&gt; --host &lt;host&gt;</span>
+        <p>Bing Webmaster link data plus IndexNow URL submission (also feeds Copilot's index).</p>
+        <p class="use"><b>Use when:</b> pushing new/updated URLs to Bing without waiting on crawl.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><h2>Monitoring &amp; e-commerce</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-drift</h3></div>
+        <span class="cmd-line">/seo drift baseline &lt;url&gt;
+/seo drift compare &lt;url&gt;</span>
+        <p>SQLite-backed baselines, 17 comparison rules across title, schema, headings, CWV, indexability.</p>
+        <p class="use"><b>Use when:</b> checking whether a deploy broke anything SEO-critical.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>seo-ecommerce</h3></div>
+        <span class="cmd-line">/seo ecommerce &lt;url&gt;
+/seo ecommerce gaps &lt;domain&gt;</span>
+        <p>Product/Offer/Review schema, Google Shopping visibility, pricing gaps, crawl-trap facets.</p>
+        <p class="use"><b>Use when:</b> auditing a product page or an entire product catalog.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">10</span><h2>Google data &amp; reporting</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><h3>seo-google</h3></div>
+        <span class="cmd-line">/seo google pagespeed &lt;url&gt;
+/seo google gsc &lt;property&gt;
+/seo google report full</span>
+        <p>PSI, CrUX (+25-week history), Search Console, Indexing API, GA4, keyword planner, PDF reports.</p>
+        <p class="use"><b>Use when:</b> you need real field data, not estimates &mdash; or a client-ready PDF.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">11</span><h2>Live data extensions</h2></div>
+    <p class="sec-note">Each requires its installer under <code>extensions/&lt;name&gt;/install.sh</code> first.</p>
+    <div class="grid">
+      <div class="card ext">
+        <div class="card-top"><h3>seo-dataforseo</h3><span class="badge">extension</span></div>
+        <span class="cmd-line">/seo dataforseo serp &lt;keyword&gt;</span>
+        <p>23 commands: live SERP, keyword volume/difficulty/intent, backlinks, on-page, AI mentions.</p>
+        <p class="use"><b>Use when:</b> free-tier data (Moz/Common Crawl) isn't precise enough.</p>
+      </div>
+      <div class="card ext">
+        <div class="card-top"><h3>seo-firecrawl</h3><span class="badge">extension</span></div>
+        <span class="cmd-line">/seo firecrawl crawl &lt;url&gt;</span>
+        <p>Full-site crawl, URL mapping, single-page scrape, in-site search &mdash; JS-rendering aware.</p>
+        <p class="use"><b>Use when:</b> the built-in crawler needs to go past 500 pages or heavy JS.</p>
+      </div>
+      <div class="card ext">
+        <div class="card-top"><h3>seo-seranking</h3><span class="badge">extension</span></div>
+        <span class="cmd-line">/seo seranking ai-visibility &lt;brand&gt;</span>
+        <p>Share-of-voice across ChatGPT, Gemini, Perplexity, AI Overviews, and AI Mode in one query.</p>
+        <p class="use"><b>Use when:</b> tracking AI-answer visibility over time, not a single snapshot.</p>
+      </div>
+      <div class="card ext">
+        <div class="card-top"><h3>seo-profound</h3><span class="badge">extension</span></div>
+        <span class="cmd-line">/seo profound citations &lt;brand&gt;</span>
+        <p>Citation rate per LLM with a 30-day trend, top surfacing prompts, competitor co-citations.</p>
+        <p class="use"><b>Use when:</b> reporting LLM citation trends to a client over time.</p>
+      </div>
+      <div class="card ext">
+        <div class="card-top"><h3>seo-unlighthouse</h3><span class="badge">extension</span></div>
+        <span class="cmd-line">/seo unlighthouse &lt;url&gt;</span>
+        <p>Runs Lighthouse across every discovered route locally &mdash; no API quota burned.</p>
+        <p class="use"><b>Use when:</b> auditing performance site-wide instead of URL by URL.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">12</span><h2>Full command reference</h2></div>
+    <div class="ref-controls" id="refFilters">
+      <button class="active" data-cat="all">All</button>
+      <button data-cat="audit">Audits</button>
+      <button data-cat="technical">Technical</button>
+      <button data-cat="content">Content</button>
+      <button data-cat="geo">GEO</button>
+      <button data-cat="local">Local</button>
+      <button data-cat="offpage">Off-page</button>
+      <button data-cat="monitor">Monitoring</button>
+      <button data-cat="google">Google</button>
+      <button data-cat="ext">Extensions</button>
+    </div>
+    <table class="ref" id="refTable">
+      <thead><tr><th>Command</th><th>Use case</th><th>Category</th></tr></thead>
+      <tbody>
+        <tr data-cat="audit"><td class="cmd">/seo audit &lt;url&gt;</td><td>Full website audit with parallel subagents</td><td class="cat-tag">Audits</td></tr>
+        <tr data-cat="audit"><td class="cmd">/seo page &lt;url&gt;</td><td>Single page analysis</td><td class="cat-tag">Audits</td></tr>
+        <tr data-cat="technical"><td class="cmd">/seo technical &lt;url&gt;</td><td>Technical SEO across 9 categories</td><td class="cat-tag">Technical</td></tr>
+        <tr data-cat="technical"><td class="cmd">/seo sitemap &lt;url&gt;</td><td>Sitemap validation</td><td class="cat-tag">Technical</td></tr>
+        <tr data-cat="technical"><td class="cmd">/seo sitemap generate</td><td>Create sitemap with industry templates</td><td class="cat-tag">Technical</td></tr>
+        <tr data-cat="technical"><td class="cmd">/seo schema &lt;url&gt;</td><td>Schema markup detection, validation, generation</td><td class="cat-tag">Technical</td></tr>
+        <tr data-cat="technical"><td class="cmd">/seo hreflang [url]</td><td>Hreflang and international SEO</td><td class="cat-tag">Technical</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo content &lt;url&gt;</td><td>E-E-A-T and content quality</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo content-brief &lt;topic&gt;</td><td>Keywords, outline, internal links</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo cluster plan &lt;seed&gt;</td><td>SERP-based semantic clustering</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo programmatic [url|plan]</td><td>Programmatic SEO analysis</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo competitor-pages [url|generate]</td><td>Competitor comparison pages</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo plan &lt;type&gt;</td><td>Strategic planning by industry</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo flow [stage] [url|topic]</td><td>FLOW framework prompts</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo sxo &lt;url&gt;</td><td>Search Experience Optimization</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="content"><td class="cmd">/seo images &lt;url&gt;</td><td>Image optimization</td><td class="cat-tag">Content</td></tr>
+        <tr data-cat="ext"><td class="cmd">/seo image-gen [use-case] &lt;desc&gt;</td><td>AI image generation</td><td class="cat-tag">Extension</td></tr>
+        <tr data-cat="geo"><td class="cmd">/seo geo &lt;url&gt;</td><td>AI search optimization (GEO)</td><td class="cat-tag">GEO</td></tr>
+        <tr data-cat="local"><td class="cmd">/seo local &lt;url&gt;</td><td>Local SEO (GBP, citations, reviews)</td><td class="cat-tag">Local</td></tr>
+        <tr data-cat="local"><td class="cmd">/seo maps [command]</td><td>Maps intelligence (geo-grid, GBP audit)</td><td class="cat-tag">Local</td></tr>
+        <tr data-cat="offpage"><td class="cmd">/seo backlinks &lt;url&gt;</td><td>Backlink profile analysis</td><td class="cat-tag">Off-page</td></tr>
+        <tr data-cat="ext"><td class="cmd">/seo ahrefs [command] &lt;url&gt;</td><td>Backlinks + organic keywords via Ahrefs</td><td class="cat-tag">Extension</td></tr>
+        <tr data-cat="ext"><td class="cmd">/seo bing [command] &lt;url&gt;</td><td>Bing Webmaster + IndexNow submission</td><td class="cat-tag">Extension</td></tr>
+        <tr data-cat="monitor"><td class="cmd">/seo drift baseline|compare|history &lt;url&gt;</td><td>SEO drift monitoring</td><td class="cat-tag">Monitoring</td></tr>
+        <tr data-cat="monitor"><td class="cmd">/seo ecommerce &lt;url&gt;</td><td>E-commerce SEO</td><td class="cat-tag">Monitoring</td></tr>
+        <tr data-cat="google"><td class="cmd">/seo google [command] [url]</td><td>Google APIs (GSC, PSI, CrUX, GA4)</td><td class="cat-tag">Google</td></tr>
+        <tr data-cat="ext"><td class="cmd">/seo dataforseo [command]</td><td>Live SEO data</td><td class="cat-tag">Extension</td></tr>
+        <tr data-cat="ext"><td class="cmd">/seo firecrawl [command] &lt;url&gt;</td><td>Full-site crawling</td><td class="cat-tag">Extension</td></tr>
+        <tr data-cat="ext"><td class="cmd">/seo seranking [command]</td><td>AI Share-of-Voice tracking</td><td class="cat-tag">Extension</td></tr>
+        <tr data-cat="ext"><td class="cmd">/seo profound [command]</td><td>LLM citation tracking</td><td class="cat-tag">Extension</td></tr>
+        <tr data-cat="ext"><td class="cmd">/seo unlighthouse &lt;url&gt;</td><td>Multi-page Lighthouse runner</td><td class="cat-tag">Extension</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Generated from <code>docs/COMMANDS.md</code> and <code>docs/ARCHITECTURE.md</code>.
+    Every command starts with <code>/seo</code>; the orchestrator in <code>skills/seo/SKILL.md</code>
+    routes to the right sub-skill automatically if you're unsure which one to call.
+  </footer>
+
+</div>
+
+<script>
+  var buttons = document.querySelectorAll('#refFilters button');
+  var rows = document.querySelectorAll('#refTable tbody tr');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var cat = btn.getAttribute('data-cat');
+      rows.forEach(function(row){
+        row.style.display = (cat === 'all' || row.getAttribute('data-cat') === cat) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

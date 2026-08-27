@@ -143,7 +143,7 @@ claude
 
 ![Claude SEO sub-skill ecosystem: 25 modules grouped into 8 categories (audit, content, schema, technical, AI search, local + maps, commerce + intl, extensions) around the central orchestrator](assets/sub-skills.svg)
 
-32 user-invocable `/seo` commands across the orchestrator, its sub-skills, and 8 MCP extensions. Full reference in [docs/COMMANDS.md](docs/COMMANDS.md).
+32 user-invocable `/seo` commands across the orchestrator, its sub-skills, and 8 MCP extensions. Full reference in [docs/COMMANDS.md](docs/COMMANDS.md), or browse the visual [Skill Field Guide](docs/skills-usage-guide.html) for a "what do I run for X" decision table, the audit orchestration flow, and a filterable command reference.
 
 | Command | Description |
 |---------|-------------|
@@ -444,6 +444,7 @@ Claude SEO is part of a family of Claude Code skills that interoperate cleanly:
 ## Documentation
 
 - [Installation Guide](docs/INSTALLATION.md)
+- [Skill Field Guide](docs/skills-usage-guide.html): visual reference — decision table, audit flow, command lookup
 - [Commands Reference](docs/COMMANDS.md): every `/seo` command in depth
 - [Architecture](docs/ARCHITECTURE.md): 3-layer design, auto-discovery, parallel dispatch
 - [Migration v1 → v2](docs/MIGRATION-v1-to-v2.md): breaking changes, six phases of work
